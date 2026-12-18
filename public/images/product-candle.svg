@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Evening Glow candle</title>
+  <desc id="desc">An amber glass candle with a blush label and a brass lid on a rose pink backdrop.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD0DB"/>
+      <stop offset="1" stop-color="#FF7E9C"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFCB73"/>
+      <stop offset="0.3" stop-color="#F29B2E"/>
+      <stop offset="0.72" stop-color="#C86514"/>
+      <stop offset="1" stop-color="#9C4508"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="0.5" stop-color="#E3A233"/>
+      <stop offset="1" stop-color="#A96A14"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <path d="M150 800V380c0-150 110-250 250-250s250 100 250 250v420Z" fill="#FFF2E2" opacity="0.24"/>
+  <circle cx="620" cy="190" r="100" fill="#FFE08A" opacity="0.45" filter="url(#glow)"/>
+  <circle cx="160" cy="690" r="170" fill="#D93B65" opacity="0.22"/>
+
+  <ellipse cx="395" cy="654" rx="190" ry="36" fill="#7C1F3B" opacity="0.32" filter="url(#soft)"/>
+
+  <!-- warm glow behind jar -->
+  <ellipse cx="390" cy="420" rx="170" ry="170" fill="#FFE08A" opacity="0.35" filter="url(#glow)"/>
+
+  <!-- leaning lid -->
+  <g transform="translate(610 560) rotate(22)">
+    <ellipse cx="0" cy="58" rx="96" ry="30" fill="#7C1F3B" opacity="0.25" filter="url(#soft)"/>
+    <rect x="-92" y="-14" width="184" height="72" rx="30" fill="url(#brass)"/>
+    <ellipse cx="0" cy="-14" rx="92" ry="28" fill="#FFE49A"/>
+    <ellipse cx="0" cy="-14" rx="72" ry="20" fill="#D3922B"/>
+    <ellipse cx="-24" cy="-20" rx="34" ry="9" fill="#FFF3C9" opacity="0.7"/>
+  </g>
+
+  <!-- candle jar -->
+  <g>
+    <rect x="248" y="326" width="290" height="316" rx="48" fill="url(#glass)"/>
+    <ellipse cx="393" cy="336" rx="145" ry="34" fill="#FFD37A"/>
+    <ellipse cx="393" cy="338" rx="126" ry="25" fill="#FFF0C4"/>
+    <ellipse cx="393" cy="340" rx="100" ry="17" fill="#F4D69A"/>
+    <path d="M393 338v-30" stroke="#4A2A12" stroke-width="8" stroke-linecap="round"/>
+    <path d="M393 308c-20-20 18-36 2-62 26 18 34 48-2 62Z" fill="#FFB320"/>
+    <path d="M393 302c-8-10 8-18 2-32 12 10 14 24-2 32Z" fill="#FFF4C2"/>
+
+    <!-- glass highlights -->
+    <rect x="270" y="376" width="22" height="212" rx="11" fill="#FFF7E2" opacity="0.42"/>
+    <rect x="302" y="372" width="8" height="238" rx="4" fill="#FFF7E2" opacity="0.28"/>
+    <rect x="498" y="386" width="10" height="206" rx="5" fill="#FFE2B0" opacity="0.22"/>
+
+    <!-- label -->
+    <rect x="286" y="424" width="214" height="148" rx="20" fill="#FFF4E8"/>
+    <rect x="286" y="424" width="214" height="148" rx="20" fill="none" stroke="#E9CDBA" stroke-width="3"/>
+    <g transform="translate(393 474)">
+      <circle cx="-30" cy="-21" r="7" fill="#FF9E1B"/>
+      <circle cx="30" cy="-21" r="7" fill="#14A394"/>
+      <circle cx="0" cy="0" r="9.5" fill="#FF5576"/>
+      <circle cx="-30" cy="21" r="7" fill="#4058FF"/>
+      <circle cx="30" cy="21" r="7" fill="#FF9E1B"/>
+    </g>
+    <rect x="342" y="518" width="102" height="7" rx="3.5" fill="#3B2344" opacity="0.72"/>
+    <rect x="362" y="536" width="62" height="6" rx="3" fill="#3B2344" opacity="0.32"/>
+  </g>
+
+  <g fill="#FFF7EA">
+    <path d="M162 260l8 20 20 8-20 8-8 20-8-20-20-8 20-8Z" opacity="0.8"/>
+    <path d="M668 350l6 15 15 6-15 6-6 15-6-15-15-6 15-6Z" opacity="0.7"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity="0.5" style="mix-blend-mode:soft-light"/>
+</svg>

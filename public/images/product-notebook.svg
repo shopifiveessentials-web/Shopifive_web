@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Idea Bank notebook</title>
+  <desc id="desc">A cobalt linen notebook with a marigold elastic band and a matching pen on a lavender backdrop.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D3C8FF"/>
+      <stop offset="1" stop-color="#8A70F4"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4C65FF"/>
+      <stop offset="0.6" stop-color="#2940E0"/>
+      <stop offset="1" stop-color="#18249E"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD36B"/>
+      <stop offset="1" stop-color="#F28A0A"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="606" cy="190" r="170" fill="#FFB320" opacity="0.95"/>
+  <circle cx="150" cy="660" r="180" fill="#5D43D9" opacity="0.3"/>
+  <path d="M104 270c56-48 112-48 168 0" fill="none" stroke="#FFF7EA" stroke-width="13" stroke-linecap="round" opacity="0.45"/>
+
+  <ellipse cx="400" cy="668" rx="225" ry="36" fill="#2A1B7A" opacity="0.32" filter="url(#soft)"/>
+
+  <!-- pen -->
+  <g transform="translate(580 410) rotate(16)">
+    <rect x="-17" y="-210" width="34" height="360" rx="17" fill="url(#pen)"/>
+    <rect x="-5" y="-194" width="8" height="310" rx="4" fill="#FFF4CF" opacity="0.65"/>
+    <path d="M-17 148 L17 148 L0 208 Z" fill="#2A1B4D"/>
+    <rect x="-19" y="-78" width="38" height="24" rx="10" fill="#3B2344"/>
+  </g>
+
+  <!-- notebook -->
+  <g transform="translate(392 404) rotate(-9) translate(-392 -404)">
+    <!-- pages -->
+    <rect x="232" y="170" width="340" height="454" rx="24" fill="#FFF4DF"/>
+    <rect x="246" y="186" width="336" height="450" rx="24" fill="#F3E3C8"/>
+    <!-- back cover -->
+    <rect x="218" y="156" width="340" height="454" rx="26" fill="#111B7A"/>
+    <!-- front cover -->
+    <rect x="208" y="146" width="340" height="454" rx="26" fill="url(#cover)"/>
+    <!-- spine -->
+    <path d="M208 172c0-14 12-26 26-26h20v454h-20c-14 0-26-12-26-26Z" fill="#111B7A" opacity="0.55"/>
+    <rect x="224" y="160" width="8" height="426" rx="4" fill="#8CA0FF" opacity="0.42"/>
+    <!-- subtle linen texture lines -->
+    <g stroke="#8CA0FF" stroke-width="1.5" opacity="0.18">
+      <path d="M260 170v410M320 160v430M400 160v430M480 160v430M530 170v410"/>
+      <path d="M240 210h290M240 300h290M240 400h290M240 500h290"/>
+    </g>
+
+    <!-- cover pip mark -->
+    <g transform="translate(378 300)">
+      <circle cx="-40" cy="-28" r="10" fill="#FFB320"/>
+      <circle cx="40" cy="-28" r="10" fill="#5EEAD4"/>
+      <circle cx="0" cy="0" r="14" fill="#FF7E9C"/>
+      <circle cx="-40" cy="28" r="10" fill="#FFF4DF"/>
+      <circle cx="40" cy="28" r="10" fill="#FFB320"/>
+    </g>
+    <rect x="326" y="366" width="104" height="9" rx="4.5" fill="#FFF4DF" opacity="0.86"/>
+    <rect x="350" y="388" width="56" height="7" rx="3.5" fill="#FFF4DF" opacity="0.45"/>
+
+    <!-- elastic band -->
+    <rect x="486" y="146" width="22" height="454" fill="#FFB320"/>
+    <rect x="491" y="146" width="6" height="454" fill="#FFE29A" opacity="0.6"/>
+  </g>
+
+  <g fill="#FFF7EA">
+    <path d="M150 344l8 20 20 8-20 8-8 20-8-20-20-8 20-8Z" opacity="0.85"/>
+    <path d="M672 586l6 15 15 6-15 6-6 15-6-15-15-6 15-6Z" opacity="0.75"/>
+  </g>
+  <rect width="800" height="800" filter="url(#grain)" opacity="0.5" style="mix-blend-mode:soft-light"/>
+</svg>
