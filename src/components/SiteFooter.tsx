@@ -3,7 +3,6 @@ import BrandLogo from "./BrandLogo";
 const exploreLinks = [
   { href: "#five", label: "The five" },
   { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
   { href: "#ticket", label: "Digital ticket" },
   { href: "#app", label: "The app" },
   { href: "#faq", label: "FAQ" },
@@ -19,8 +18,8 @@ export default function SiteFooter() {
               <BrandLogo className="h-[62px] sm:h-[72px]" />
             </a>
             <p className="mt-4 max-w-[38ch] text-[0.92rem] leading-relaxed text-paper/60 sm:mt-5 sm:text-[0.98rem]">
-              Four finds, one bonus, one clear price. A new way to shop curated combos, coming soon
-              to iOS and Android.
+              Four finds, one bonus, one clear combo price. A new way to shop curated combos, coming
+              soon to iOS and Android.
             </p>
           </div>
 
@@ -31,7 +30,7 @@ export default function SiteFooter() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-7 items-center text-paper/60 transition-colors duration-200 hover:text-marigold"
+                    className="inline-flex min-h-7 items-center text-paper/60 transition-colors duration-200 hover:text-forest-bright"
                   >
                     {link.label}
                   </a>
@@ -44,10 +43,10 @@ export default function SiteFooter() {
             <p className="font-display text-sm font-bold text-paper/85">At launch</p>
             <ul className="mt-3.5 space-y-2.5 text-sm text-paper/60">
               <li>
-                App Store <span className="text-marigold">— link coming soon</span>
+                App Store <span className="text-forest-bright">— link coming soon</span>
               </li>
               <li>
-                Google Play <span className="text-marigold">— link coming soon</span>
+                Google Play <span className="text-forest-bright">— link coming soon</span>
               </li>
               <li>Payments powered by Razorpay</li>
               <li>Delivery with India Post &amp; courier partners</li>
@@ -56,11 +55,12 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-9 flex flex-col gap-3 border-t border-white/10 pt-5 text-[0.7rem] leading-relaxed text-paper/45 sm:text-xs lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-          <p className="shrink-0">© 2026 Shopi5. All rights reserved.</p>
+          <p className="shrink-0">© 2026 ShopiFive. All rights reserved.</p>
           <p className="max-w-[76ch] lg:text-right">
-            Shopi5 is preparing for launch. Combo contents, prices, tickets and app screens shown on
-            this page are illustrative until the app goes live. Random prize mechanics are disabled
-            pending legal approval.
+            ShopiFive is preparing for launch. Combo contents, prices, tickets and app screens shown
+            on this page are illustrative until the app goes live. GST and delivery charges are
+            shown separately before payment. Random prize mechanics are disabled pending legal
+            approval.
           </p>
         </div>
       </div>

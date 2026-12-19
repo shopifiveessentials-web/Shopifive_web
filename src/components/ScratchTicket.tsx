@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import BrandMark from "./BrandMark";
 import { QrMark, Sparkle } from "./icons";
 
@@ -24,10 +25,55 @@ function seeded(seed: number) {
   };
 }
 
+const REVEAL_THRESHOLD = 0.42;
+const BRUSH_RADIUS = 30;
+const BRUSH_SPACING = 7;
+
+let brushCanvas: HTMLCanvasElement | null = null;
+let brushBuilt = false;
+
+function getBrush() {
+  if (brushBuilt) return brushCanvas;
+  brushBuilt = true;
+  if (typeof document === "undefined") return null;
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
+  gradient.addColorStop(0.56, "rgba(0, 0, 0, 1)");
+  gradient.addColorStop(0.8, "rgba(0, 0, 0, 0.55)");
+  gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+  brushCanvas = canvas;
+  return canvas;
+}
+
+const burstColors = ["#2FB765", "#FF5576", "#14B8A6", "#8FD3FF", "#FFF7EA", "#0F472A"];
+const burstParticles = (() => {
+  const rand = seeded(73);
+  return Array.from({ length: 18 }, (_, index) => {
+    const angle = (index / 18) * Math.PI * 2 + (rand() - 0.5) * 0.6;
+    const distance = 82 + rand() * 112;
+    return {
+      x: Math.round(Math.cos(angle) * distance),
+      y: Math.round(Math.sin(angle) * distance * 0.78),
+      rotation: Math.round((rand() - 0.5) * 280),
+      size: 6 + Math.round(rand() * 7),
+      color: burstColors[index % burstColors.length],
+      delay: Math.round(rand() * 80),
+    };
+  });
+})();
+
 function drawFoil(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
   const w = Math.max(rect.width, 1);
   const h = Math.max(rect.height, 1);
@@ -43,20 +89,21 @@ function drawFoil(canvas: HTMLCanvasElement) {
 
   // Iridescent foil base
   const base = ctx.createLinearGradient(0, 0, w, h);
-  base.addColorStop(0, "#FFB320");
-  base.addColorStop(0.28, "#FF7B54");
-  base.addColorStop(0.52, "#FF5576");
-  base.addColorStop(0.76, "#1C9A4A");
+  base.addColorStop(0, "#0F472A");
+  base.addColorStop(0.2, "#2FB765");
+  base.addColorStop(0.42, "#8FD3FF");
+  base.addColorStop(0.6, "#FF5576");
+  base.addColorStop(0.8, "#1C9A4A");
   base.addColorStop(1, "#14B8A6");
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, w, h);
 
   // Soft colour blooms
   const blooms: Array<[number, number, number, string]> = [
-    [w * 0.18, h * 0.16, w * 0.55, "rgba(255, 236, 170, 0.75)"],
+    [w * 0.18, h * 0.16, w * 0.55, "rgba(214, 255, 233, 0.78)"],
     [w * 0.88, h * 0.3, w * 0.6, "rgba(143, 211, 255, 0.5)"],
     [w * 0.15, h * 0.84, w * 0.62, "rgba(28, 138, 72, 0.55)"],
-    [w * 0.82, h * 0.92, w * 0.6, "rgba(255, 179, 32, 0.7)"],
+    [w * 0.82, h * 0.92, w * 0.6, "rgba(15, 71, 42, 0.7)"],
   ];
   for (const [cx, cy, r, color] of blooms) {
     const bloom = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -138,7 +185,7 @@ function drawFoil(canvas: HTMLCanvasElement) {
   ctx.fillText("Interactive preview · no prize draw", cx, h - 24);
 
   // Corner chip
-  const chipText = "Shopi5 preview";
+  const chipText = "ShopiFive preview";
   ctx.font = `700 12px "Instrument Sans Variable", system-ui, sans-serif`;
   const chipW = ctx.measureText(chipText).width + 24;
   ctx.fillStyle = "rgba(11, 11, 12, 0.62)";
@@ -152,121 +199,177 @@ function drawFoil(canvas: HTMLCanvasElement) {
 
 export default function ScratchTicket() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const progressFillRef = useRef<HTMLSpanElement>(null);
+  const progressLabelRef = useRef<HTMLSpanElement>(null);
   const [revealed, setRevealed] = useState(false);
   const revealedRef = useRef(false);
-  const drawingRef = useRef(false);
+  const activePointerRef = useRef<number | null>(null);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
-  const movesRef = useRef(0);
+  const lastScanRef = useRef(0);
 
   const setReveal = useCallback((value: boolean) => {
     revealedRef.current = value;
     setRevealed(value);
   }, []);
 
+  const setProgressUi = useCallback((fraction: number) => {
+    const clamped = Math.max(0, Math.min(1, fraction));
+    if (progressFillRef.current) {
+      progressFillRef.current.style.transform = `scaleX(${clamped})`;
+    }
+    if (progressLabelRef.current) {
+      progressLabelRef.current.textContent = `${Math.round(clamped * 100)}%`;
+    }
+  }, []);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    let disposed = false;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
+    let disposed = false;
     const redraw = () => {
       if (!disposed) drawFoil(canvas);
     };
-
     redraw();
     const raf = requestAnimationFrame(redraw);
+
     if (document.fonts?.ready) {
       document.fonts.ready.then(() => {
-        if (!revealedRef.current && !disposed) drawFoil(canvas);
+        if (!disposed && !revealedRef.current) drawFoil(canvas);
       });
     }
 
     const mark = getMarkImage();
     const onMarkLoad = () => {
-      if (!revealedRef.current && !disposed) drawFoil(canvas);
+      if (!disposed && !revealedRef.current) drawFoil(canvas);
     };
     if (mark && !mark.complete) mark.addEventListener("load", onMarkLoad);
 
-    const observer = new ResizeObserver(() => {
-      if (disposed || revealedRef.current) return;
-      drawFoil(canvas);
-    });
-    observer.observe(canvas);
+    // Tiny off-screen canvas: progress checks stay cheap even on phones.
+    const sample = document.createElement("canvas");
+    const sampleCtx = sample.getContext("2d", { willReadFrequently: true });
 
-    const pointFromEvent = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    const finishStroke = () => {
+      activePointerRef.current = null;
+      lastPointRef.current = null;
+      canvas.classList.remove("is-scratching");
     };
 
-    const checkProgress = () => {
-      const ctx = canvas.getContext("2d");
-      if (!ctx || revealedRef.current) return;
+    const completeReveal = () => {
+      if (revealedRef.current) return;
+      finishStroke();
+      setReveal(true);
+      setProgressUi(1);
+      try {
+        if (typeof navigator.vibrate === "function") navigator.vibrate(16);
+      } catch {
+        // Haptics are a progressive enhancement.
+      }
+    };
+
+    const scanProgress = (force: boolean) => {
+      if (revealedRef.current || !sampleCtx) return;
+      const now = performance.now();
+      if (!force && now - lastScanRef.current < 70) return;
+      lastScanRef.current = now;
       const { width, height } = canvas;
       if (!width || !height) return;
-      const data = ctx.getImageData(0, 0, width, height).data;
+      const sw = 72;
+      const sh = Math.max(24, Math.round((height / width) * sw));
+      if (sample.width !== sw || sample.height !== sh) {
+        sample.width = sw;
+        sample.height = sh;
+      }
+      sampleCtx.clearRect(0, 0, sw, sh);
+      sampleCtx.drawImage(canvas, 0, 0, sw, sh);
+      const data = sampleCtx.getImageData(0, 0, sw, sh).data;
       let clear = 0;
       let total = 0;
-      const step = Math.max(8, Math.round(Math.min(width, height) / 34));
-      for (let y = 0; y < height; y += step) {
-        for (let x = 0; x < width; x += step) {
-          total += 1;
-          if (data[(y * width + x) * 4 + 3] < 40) clear += 1;
-        }
+      for (let i = 3; i < data.length; i += 4) {
+        total += 1;
+        if (data[i] < 110) clear += 1;
       }
-      if (total > 0 && clear / total > 0.46) {
-        setReveal(true);
-      }
+      const ratio = total ? clear / total : 0;
+      setProgressUi(Math.min(1, ratio / REVEAL_THRESHOLD));
+      if (ratio >= REVEAL_THRESHOLD) completeReveal();
     };
 
-    const scratch = (from: { x: number; y: number } | null, to: { x: number; y: number }) => {
-      const ctx = canvas.getContext("2d");
-      if (!ctx || revealedRef.current) return;
+    const stampLine = (from: { x: number; y: number }, to: { x: number; y: number }) => {
+      const brush = getBrush();
+      if (!brush) return;
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const distance = Math.hypot(dx, dy);
+      const steps = Math.max(1, Math.ceil(distance / BRUSH_SPACING));
       ctx.save();
       ctx.globalCompositeOperation = "destination-out";
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 44;
-      ctx.strokeStyle = "rgba(0, 0, 0, 1)";
-      ctx.beginPath();
-      const start = from ?? to;
-      ctx.moveTo(start.x, start.y);
-      ctx.lineTo(to.x, to.y);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(to.x, to.y, 25, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(0, 0, 0, 1)";
-      ctx.fill();
+      for (let i = 1; i <= steps; i += 1) {
+        const t = i / steps;
+        const x = from.x + dx * t;
+        const y = from.y + dy * t;
+        ctx.drawImage(
+          brush,
+          x - BRUSH_RADIUS,
+          y - BRUSH_RADIUS,
+          BRUSH_RADIUS * 2,
+          BRUSH_RADIUS * 2,
+        );
+      }
       ctx.restore();
-      movesRef.current += 1;
-      if (movesRef.current % 6 === 0) checkProgress();
     };
+
+    const pointFrom = (clientX: number, clientY: number, rect: DOMRect) => ({
+      x: clientX - rect.left,
+      y: clientY - rect.top,
+    });
 
     const onPointerDown = (event: PointerEvent) => {
       if (revealedRef.current) return;
-      drawingRef.current = true;
-      movesRef.current = 0;
-      const point = pointFromEvent(event);
-      lastPointRef.current = point;
-      scratch(null, point);
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (activePointerRef.current !== null) return;
+      activePointerRef.current = event.pointerId;
       try {
         canvas.setPointerCapture(event.pointerId);
       } catch {
         // Pointer capture is a progressive enhancement.
       }
       canvas.classList.add("is-scratching");
+      event.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const point = pointFrom(event.clientX, event.clientY, rect);
+      lastPointRef.current = point;
+      stampLine(point, point);
+      lastScanRef.current = 0;
+      scanProgress(true);
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (!drawingRef.current || revealedRef.current) return;
-      const point = pointFromEvent(event);
-      scratch(lastPointRef.current, point);
-      lastPointRef.current = point;
+      if (revealedRef.current || activePointerRef.current !== event.pointerId) return;
+      event.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const native = event as PointerEvent & { getCoalescedEvents?: () => PointerEvent[] };
+      const coalesced =
+        typeof native.getCoalescedEvents === "function" ? native.getCoalescedEvents() : [];
+      const samples = coalesced.length ? coalesced : [event];
+      let last = lastPointRef.current;
+      for (const sampleEvent of samples) {
+        const point = pointFrom(sampleEvent.clientX, sampleEvent.clientY, rect);
+        if (last) {
+          stampLine(last, point);
+        } else {
+          stampLine(point, point);
+        }
+        last = point;
+      }
+      lastPointRef.current = last;
+      scanProgress(false);
     };
 
-    const onPointerUp = (event: PointerEvent) => {
-      if (!drawingRef.current) return;
-      drawingRef.current = false;
-      lastPointRef.current = null;
-      canvas.classList.remove("is-scratching");
+    const onPointerEnd = (event: PointerEvent) => {
+      if (activePointerRef.current !== event.pointerId) return;
+      finishStroke();
       try {
         if (canvas.hasPointerCapture(event.pointerId)) {
           canvas.releasePointerCapture(event.pointerId);
@@ -274,13 +377,18 @@ export default function ScratchTicket() {
       } catch {
         // Ignore capture release errors.
       }
-      checkProgress();
+      scanProgress(true);
     };
 
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
+    canvas.addEventListener("pointerup", onPointerEnd);
+    canvas.addEventListener("pointercancel", onPointerEnd);
+
+    const observer = new ResizeObserver(() => {
+      if (!disposed && !revealedRef.current) drawFoil(canvas);
+    });
+    observer.observe(canvas);
 
     return () => {
       disposed = true;
@@ -289,44 +397,66 @@ export default function ScratchTicket() {
       if (mark) mark.removeEventListener("load", onMarkLoad);
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("pointerup", onPointerEnd);
+      canvas.removeEventListener("pointercancel", onPointerEnd);
     };
-  }, [setReveal]);
+  }, [setReveal, setProgressUi]);
+
+  const handleRevealClick = () => {
+    canvasRef.current?.classList.remove("is-scratching");
+    setReveal(true);
+    setProgressUi(1);
+    try {
+      if (typeof navigator.vibrate === "function") navigator.vibrate(16);
+    } catch {
+      // Haptics are a progressive enhancement.
+    }
+  };
 
   const handleReset = () => {
     const canvas = canvasRef.current;
-    if (canvas) drawFoil(canvas);
-    movesRef.current = 0;
+    activePointerRef.current = null;
+    lastPointRef.current = null;
+    lastScanRef.current = 0;
+    if (canvas) {
+      canvas.classList.remove("is-scratching");
+      drawFoil(canvas);
+    }
+    setProgressUi(0);
     setReveal(false);
   };
 
   return (
     <div className="relative mx-auto w-full max-w-[500px]">
       <div className="relative">
-        <div className="ticket-shadow relative overflow-hidden rounded-[1.4rem] bg-paper text-ink sm:rounded-[2rem]">
-          <div className="h-2 w-full bg-[linear-gradient(90deg,#FFB320_0_28%,#FF5576_28%_52%,#1C9A4A_52%_76%,#14B8A6_76%_100%)] sm:h-3" />
+        <div
+          className={`ticket-shadow relative overflow-hidden rounded-[1.4rem] bg-paper text-ink sm:rounded-[2rem] ${
+            revealed ? "ticket-reveal-pop" : ""
+          }`}
+        >
+          <div className="h-2 w-full bg-[linear-gradient(90deg,#0F472A_0_28%,#FF5576_28%_52%,#1C9A4A_52%_76%,#14B8A6_76%_100%)] sm:h-3" />
 
           <div className="relative px-4 pb-3.5 pt-4 sm:px-8 sm:pb-5 sm:pt-7">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 sm:gap-2.5">
-                <span className="grid size-8 place-items-center rounded-[0.7rem] bg-ink sm:size-9 sm:rounded-xl">
-                  <BrandMark className="h-5 w-auto sm:h-6" />
+              <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+                <span className="grid size-7 shrink-0 place-items-center rounded-[0.7rem] bg-ink sm:size-9 sm:rounded-xl">
+                  <BrandMark className="h-4.5 w-auto sm:h-6" />
                 </span>
-                <span className="font-display text-[1.02rem] font-extrabold tracking-[-0.04em] sm:text-xl">
-                  Shopi5 Ticket
+                <span className="truncate font-display text-[0.94rem] font-extrabold tracking-[-0.04em] sm:text-xl">
+                  ShopiFive Ticket
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-ink/6 px-2 py-1 text-[0.6rem] font-semibold text-ink/70 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink/6 px-2 py-1 text-[0.6rem] font-semibold text-ink/70 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs">
                 <Sparkle className="size-3 sm:size-3.5" />
-                Demo preview
+                <span className="sm:hidden">Preview</span>
+                <span className="hidden sm:inline">Demo preview</span>
               </span>
             </div>
 
             <div className="mt-3.5 sm:mt-7">
               <p className="text-[0.68rem] font-medium text-ink/55 sm:text-sm">Ticket serial</p>
-              <p className="mt-1 font-display text-[1.55rem] font-extrabold leading-none tracking-[-0.05em] sm:text-[2.7rem]">
-                SHOPI5 · 00005
+              <p className="mt-1 whitespace-nowrap font-display text-[1.35rem] font-extrabold leading-none tracking-[-0.05em] sm:text-[2.4rem]">
+                SHOPIFIVE · 00005
               </p>
             </div>
 
@@ -394,31 +524,77 @@ export default function ScratchTicket() {
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={`absolute inset-0 z-10 h-full w-full cursor-crosshair touch-pan-y rounded-[1.4rem] transition-opacity duration-500 sm:rounded-[2rem] ${
-            revealed ? "pointer-events-none opacity-0" : "opacity-100"
+          draggable={false}
+          onContextMenu={(event) => event.preventDefault()}
+          className={`scratch-canvas absolute inset-0 z-10 h-full w-full cursor-crosshair touch-none select-none rounded-[1.4rem] [-webkit-touch-callout:none] transition duration-500 ease-out sm:rounded-[2rem] ${
+            revealed ? "pointer-events-none scale-[1.02] opacity-0" : "opacity-100"
           }`}
         />
+
+        {revealed ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[1.4rem] sm:rounded-[2rem]"
+          >
+            {burstParticles.map((particle, index) => (
+              <span
+                key={index}
+                className="ticket-burst-dot absolute left-1/2 top-1/2 rounded-full shadow-[0_2px_6px_rgba(11,11,12,0.25)]"
+                style={
+                  {
+                    width: particle.size,
+                    height: particle.size,
+                    background: particle.color,
+                    "--dx": `${particle.x}px`,
+                    "--dy": `${particle.y}px`,
+                    "--rot": `${particle.rotation}deg`,
+                    "--delay": `${particle.delay}ms`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+            <span className="ticket-shine absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(100deg,transparent_12%,rgba(255,255,255,0.5)_50%,transparent_88%)]" />
+          </div>
+        ) : null}
       </div>
 
-      <div className="mt-3.5 flex flex-col items-center justify-between gap-2.5 sm:mt-5 sm:flex-row">
-        <p className="text-center text-[0.78rem] text-paper/65 sm:text-left sm:text-sm" aria-live="polite">
+      <div className="mt-3.5 flex items-center gap-3 sm:mt-4" aria-hidden="true">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper/12">
+          <span
+            ref={progressFillRef}
+            className="block h-full w-full origin-left scale-x-0 rounded-full bg-[linear-gradient(90deg,#2FB765,#14B8A6,#FF5576)] transition-transform duration-150 ease-out"
+          />
+        </div>
+        <span
+          ref={progressLabelRef}
+          className="w-9 shrink-0 text-right text-[0.68rem] font-semibold tabular-nums text-paper/55 sm:text-xs"
+        >
+          0%
+        </span>
+      </div>
+
+      <div className="mt-2.5 flex flex-col items-center justify-between gap-2.5 sm:mt-3.5 sm:flex-row">
+        <p
+          className="text-center text-[0.78rem] text-paper/65 sm:text-left sm:text-sm"
+          aria-live="polite"
+        >
           {revealed
             ? "There it is — your ticket, ready for the wallet."
-            : "Drag across the foil to scratch, or use the button."}
+            : "Swipe or drag across the foil to scratch — or use the button."}
         </p>
         {revealed ? (
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full border border-paper/25 px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-marigold hover:text-marigold sm:w-auto"
+            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full border border-paper/25 px-5 py-2.5 text-sm font-semibold text-paper transition-colors duration-200 hover:border-forest-bright hover:text-forest-bright sm:w-auto"
           >
             Scratch again
           </button>
         ) : (
           <button
             type="button"
-            onClick={() => setReveal(true)}
-            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-marigold px-5 py-2.5 text-sm font-bold text-ink transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
+            onClick={handleRevealClick}
+            className="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-paper transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
           >
             Reveal ticket
           </button>

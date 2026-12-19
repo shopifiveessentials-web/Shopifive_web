@@ -4,7 +4,7 @@ import { Check, Sparkle, Star } from "./icons";
 const notes = [
   { icon: <Sparkle className="size-3.5" />, label: "Curated around a theme" },
   { icon: <Star className="size-3.5" />, label: "Four picks + one bonus" },
-  { icon: <Check className="size-3.5" />, label: "One price, one delivery" },
+  { icon: <Check className="size-3.5" />, label: "GST & delivery shown upfront" },
 ];
 
 export default function FiveSection() {
@@ -15,7 +15,7 @@ export default function FiveSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-10 size-[300px] rounded-full border-[40px] border-marigold/15 sm:top-16 sm:size-[420px] sm:border-[56px]"
+        className="pointer-events-none absolute -right-24 top-10 size-[300px] rounded-full border-[40px] border-forest/15 sm:top-16 sm:size-[420px] sm:border-[56px]"
       />
       <div
         aria-hidden="true"
@@ -25,7 +25,7 @@ export default function FiveSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-end lg:gap-12">
           <div>
-            <span className="eyebrow bg-ink text-paper">The Shopi5 idea</span>
+            <span className="eyebrow bg-ink text-paper">The ShopiFive idea</span>
             <h2 className="mt-3 font-display text-[clamp(1.85rem,7.6vw,4.6rem)] font-extrabold leading-[0.95] tracking-[-0.055em] sm:mt-5">
               Four finds. One bonus.
               <br />
@@ -34,8 +34,9 @@ export default function FiveSection() {
           </div>
           <div className="lg:pb-1">
             <p className="max-w-[47ch] text-[0.95rem] leading-relaxed text-ink/70 sm:text-lg">
-              Every Shopi5 combo is curated around a moment in your day. You get four genuinely
-              useful picks plus a bonus fifth, bundled at one clear price and delivered together.
+              Every ShopiFive combo is curated around a moment in your day. You get four genuinely
+              useful picks plus a bonus fifth, bundled at one clear combo price and delivered
+              together. GST and delivery charges are shown separately before you pay.
             </p>
             <ul className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2.5">
               {notes.map((note) => (

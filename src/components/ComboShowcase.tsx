@@ -1,13 +1,13 @@
 import { Check, Sparkle, Star } from "./icons";
 
 const primarySlots = [
-  { number: "01", tile: "bg-marigold text-ink" },
+  { number: "01", tile: "bg-forest text-paper" },
   { number: "02", tile: "bg-sky text-ink" },
   { number: "03", tile: "bg-hibiscus text-white" },
   { number: "04", tile: "bg-peacock text-ink" },
 ];
 
-const points = ["4 primary picks", "1 bonus pick", "One price, one delivery"];
+const points = ["4 primary picks", "1 bonus pick", "GST & delivery shown upfront"];
 
 export default function ComboShowcase() {
   return (
@@ -16,11 +16,11 @@ export default function ComboShowcase() {
       <div className="relative overflow-hidden rounded-[1.25rem] bg-paper-deep p-4 sm:rounded-[1.75rem] sm:p-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full border-[26px] border-marigold/20 sm:size-64 sm:border-[36px]"
+          className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full border-[26px] border-forest/20 sm:size-64 sm:border-[36px]"
         />
 
         <div className="relative flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.7rem] font-semibold text-marigold sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[0.7rem] font-semibold text-forest-bright sm:gap-2 sm:px-3.5 sm:py-2 sm:text-sm">
             <Sparkle className="size-3.5 sm:size-4" />
             Concept combo
           </span>
@@ -51,7 +51,7 @@ export default function ComboShowcase() {
           </div>
 
           <div className="mt-2 flex items-center gap-3 rounded-[0.9rem] bg-ink px-3.5 py-3 text-paper shadow-[0_12px_26px_rgba(11,11,12,0.2)] sm:mt-3 sm:rounded-[1.4rem] sm:px-5 sm:py-4">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-marigold text-ink sm:size-10">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-forest text-paper sm:size-10">
               <Star className="size-4 sm:size-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -60,7 +60,7 @@ export default function ComboShowcase() {
               </p>
               <p className="text-[0.65rem] text-paper/55 sm:text-xs">The fifth, on the house</p>
             </div>
-            <span className="font-display text-xl font-extrabold tracking-[-0.05em] text-marigold sm:text-2xl">
+            <span className="font-display text-xl font-extrabold tracking-[-0.05em] text-forest-bright sm:text-2xl">
               05
             </span>
           </div>
@@ -76,13 +76,14 @@ export default function ComboShowcase() {
         </h3>
         <p className="mt-2.5 max-w-[44ch] text-[0.9rem] leading-relaxed text-ink/70 sm:mt-4 sm:text-[1.02rem]">
           Four primary picks and one bonus pick, curated around a theme and bundled at a single
-          clear price. The actual products in each drop stay under wraps until launch.
+          clear combo price. Applicable GST and delivery charges are shown separately before you
+          pay. The actual products in each drop stay under wraps until launch.
         </p>
 
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.82rem] font-semibold text-ink/80 sm:mt-6 sm:gap-x-5 sm:text-[0.95rem]">
           {points.map((point) => (
             <li key={point} className="inline-flex items-center gap-1.5 sm:gap-2">
-              <span className="grid size-[18px] place-items-center rounded-full bg-ink text-marigold sm:size-5">
+              <span className="grid size-[18px] place-items-center rounded-full bg-ink text-forest-bright sm:size-5">
                 <Check className="size-3 sm:size-3.5" />
               </span>
               {point}

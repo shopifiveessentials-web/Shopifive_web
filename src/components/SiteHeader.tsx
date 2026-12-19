@@ -8,7 +8,6 @@ import { CloseIcon, MenuIcon } from "./icons";
 const links = [
   { href: "#five", label: "The five" },
   { href: "#how", label: "How it works" },
-  { href: "#pricing", label: "Pricing" },
   { href: "#ticket", label: "Ticket" },
   { href: "#app", label: "The app" },
   { href: "#faq", label: "FAQ" },
@@ -72,15 +71,15 @@ export default function SiteHeader() {
               className="flex min-h-[52px] items-center justify-between border-b border-white/10 py-3 font-display text-[1.4rem] font-bold tracking-[-0.03em] text-paper sm:min-h-[58px] sm:py-3.5 sm:text-[1.9rem]"
             >
               {link.label}
-              <span className="size-2 rounded-full bg-marigold" aria-hidden="true" />
+              <span className="size-2 rounded-full bg-forest-bright" aria-hidden="true" />
             </a>
           ))}
           <a
             href="#launch"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-marigold px-5 py-3 text-[0.95rem] font-bold text-ink sm:mt-6 sm:min-h-[54px] sm:py-3.5"
+            className="mt-4 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-forest px-5 py-3 text-[0.95rem] font-bold text-paper sm:mt-6 sm:min-h-[54px] sm:py-3.5"
           >
-            <span className="size-2 rounded-full bg-ink" aria-hidden="true" />
+            <span className="size-2 rounded-full bg-forest-bright" aria-hidden="true" />
             Launching soon
           </a>
         </nav>
@@ -99,7 +98,7 @@ export default function SiteHeader() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(47,183,101,0.24),rgba(255,179,32,0.08)_45%,transparent_72%)]"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(47,183,101,0.24),rgba(47,183,101,0.09)_45%,transparent_72%)]"
             />
             <BrandLogo
               priority

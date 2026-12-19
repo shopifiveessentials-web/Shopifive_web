@@ -5,7 +5,7 @@ import { Shield, Sparkle, TicketIcon, Truck } from "./icons";
 const appFeatures = [
   {
     icon: <Sparkle className="size-5" />,
-    tile: "bg-marigold text-ink",
+    tile: "bg-forest text-paper",
     title: "Curated combos",
     copy: "Browse four-plus-one drops made for everyday moments.",
   },
@@ -43,13 +43,13 @@ export default function AppSection() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 right-[-4rem] size-[440px] rounded-full bg-[radial-gradient(circle,rgba(255,179,32,0.22),transparent_68%)]"
+            className="pointer-events-none absolute -bottom-32 right-[-4rem] size-[440px] rounded-full bg-[radial-gradient(circle,rgba(15,71,42,0.9),transparent_68%)]"
           />
 
           <div className="relative z-10 grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[0.97fr_1.03fr] lg:gap-x-8 lg:gap-y-6">
             <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
               <span className="eyebrow border border-white/15 bg-white/[0.06] text-paper/80">
-                The Shopi5 app
+                The ShopiFive app
               </span>
               <h2 className="mt-3 font-display text-[clamp(2rem,8vw,4.25rem)] font-extrabold leading-[0.94] tracking-[-0.055em] sm:mt-5">
                 The whole experience, in your pocket.

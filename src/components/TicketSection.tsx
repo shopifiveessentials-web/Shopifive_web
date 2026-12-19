@@ -4,7 +4,7 @@ import { Shield, TicketIcon, Wallet } from "./icons";
 const features = [
   {
     icon: <Shield className="size-[18px] sm:size-5" />,
-    tile: "bg-marigold text-ink",
+    tile: "bg-forest text-paper",
     title: "Verified before it exists",
     copy: "A ticket is generated only after payment is verified on our server, never from a client-side success message.",
   },
@@ -34,7 +34,7 @@ export default function TicketSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-6 size-12 rounded-full border-[6px] border-marigold/30 sm:right-10 sm:top-16 sm:size-20 sm:border-[10px]"
+        className="pointer-events-none absolute right-5 top-6 size-12 rounded-full border-[6px] border-forest-bright/30 sm:right-10 sm:top-16 sm:size-20 sm:border-[10px]"
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 gap-6 px-5 sm:px-6 lg:grid-cols-[0.96fr_1.04fr] lg:gap-x-16 lg:gap-y-7 lg:px-8">
@@ -46,7 +46,7 @@ export default function TicketSection() {
             Your receipt, but make it collectible.
           </h2>
           <p className="mt-3 max-w-[48ch] text-[0.95rem] leading-relaxed text-paper/68 sm:mt-6 sm:text-lg">
-            Every verified Shopi5 order unlocks a beautiful digital ticket in your wallet. It is
+            Every verified ShopiFive order unlocks a beautiful digital ticket in your wallet. It is
             proof of purchase, a scratch-to-reveal moment and the key to future campaigns, all in
             one.
           </p>
@@ -77,8 +77,8 @@ export default function TicketSection() {
             ))}
           </ul>
 
-          <div className="mt-5 flex max-w-[54ch] items-start gap-2.5 rounded-2xl border border-marigold/25 bg-marigold/[0.08] p-3.5 sm:mt-8 sm:gap-3 sm:p-5">
-            <Shield className="mt-0.5 size-[18px] shrink-0 text-marigold sm:size-5" />
+          <div className="mt-5 flex max-w-[54ch] items-start gap-2.5 rounded-2xl border border-forest-bright/25 bg-forest/45 p-3.5 sm:mt-8 sm:gap-3 sm:p-5">
+            <Shield className="mt-0.5 size-[18px] shrink-0 text-forest-bright sm:size-5" />
             <p className="text-[0.8rem] leading-relaxed text-paper/68 sm:text-sm">
               <strong className="font-semibold text-paper">About prize draws:</strong> random prize
               mechanics are switched off for now. Any future campaign will launch only after legal

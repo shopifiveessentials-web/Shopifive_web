@@ -53,7 +53,11 @@ export default function HeroCanvas() {
       try {
         const loader = new GLTFLoader();
         loader.setMeshoptDecoder(MeshoptDecoder);
-        gltf = await loader.loadAsync("/models/shopi5-shopping-hub.glb");
+        // Phones get a lighter 2K build; larger screens stream the full 4K texture + full mesh.
+        const modelUrl = isMobile
+          ? "/models/shopi5-shopping-hub-mobile.glb"
+          : "/models/shopi5-shopping-hub.glb";
+        gltf = await loader.loadAsync(modelUrl);
       } catch {
         if (!disposed) wrap.dataset.failed = "true";
         return;
@@ -65,7 +69,7 @@ export default function HeroCanvas() {
         renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: true,
-          antialias: !isMobile,
+          antialias: true,
           powerPreference: "high-performance",
         });
       } catch {
@@ -74,8 +78,8 @@ export default function HeroCanvas() {
       }
 
       renderer.setClearColor(0x000000, 0);
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1.12;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
 
       const scene = new THREE.Scene();
@@ -87,7 +91,7 @@ export default function HeroCanvas() {
       const room = new RoomEnvironment();
       const envTarget = pmrem.fromScene(room, 0.04);
       scene.environment = envTarget.texture;
-      scene.environmentIntensity = 0.72;
+      scene.environmentIntensity = 0.58;
       pmrem.dispose();
       room.traverse((child) => {
         const mesh = child as Three.Mesh;
@@ -99,22 +103,26 @@ export default function HeroCanvas() {
         }
       });
 
-      scene.add(new THREE.HemisphereLight(0xfff2dc, 0x0d1a12, isMobile ? 1.2 : 1.25));
+      scene.add(new THREE.HemisphereLight(0xfff6e8, 0x2a2c33, 0.85));
 
-      const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.35);
+      const keyLight = new THREE.DirectionalLight(0xfff4e2, 1.9);
       keyLight.position.set(4.5, 6, 6.5);
       scene.add(keyLight);
 
-      const marigoldLight = new THREE.PointLight(0xffb320, 26, 16, 2);
-      marigoldLight.position.set(-4, 2.4, 3.6);
-      scene.add(marigoldLight);
+      const fillLight = new THREE.DirectionalLight(0xfff7ec, 0.7);
+      fillLight.position.set(-5, 1.5, 5);
+      scene.add(fillLight);
+
+      const forestLight = new THREE.PointLight(0x2fb765, 9, 16, 2);
+      forestLight.position.set(-4, 2.4, 3.6);
+      scene.add(forestLight);
 
       if (!isMobile) {
-        const roseLight = new THREE.PointLight(0xff5576, 18, 14, 2);
+        const roseLight = new THREE.PointLight(0xff5576, 7, 14, 2);
         roseLight.position.set(4.4, -2.2, 2.6);
         scene.add(roseLight);
 
-        const leafLight = new THREE.PointLight(0x2fb765, 20, 16, 2);
+        const leafLight = new THREE.PointLight(0x2fb765, 7, 16, 2);
         leafLight.position.set(0.5, 4.5, -3.5);
         scene.add(leafLight);
       }
@@ -152,7 +160,7 @@ export default function HeroCanvas() {
       stageGroup.add(stage);
 
       const ringMat = track(
-        new THREE.MeshBasicMaterial({ color: 0xffb320, transparent: true, opacity: 0.75 }),
+        new THREE.MeshBasicMaterial({ color: 0x0f472a, transparent: true, opacity: 1 }),
       );
       const stageRing = new THREE.Mesh(
         track(new THREE.TorusGeometry(2.12, 0.024, 8, isMobile ? 72 : 140)),
@@ -173,7 +181,7 @@ export default function HeroCanvas() {
       outerRing.position.y = -2.02;
       stageGroup.add(outerRing);
 
-      // Meshy "Digital Shopping Hub" model, optimised to a compressed GLB.
+      // Meshy "Digital Shopping Hub" model, enhanced to 4K texture + full mesh (2K on phones).
       const model = gltf.scene;
       const rawBox = new THREE.Box3().setFromObject(model);
       const rawCenter = rawBox.getCenter(new THREE.Vector3());
@@ -181,6 +189,7 @@ export default function HeroCanvas() {
       model.position.sub(rawCenter);
       const modelScale = 4.65 / Math.max(rawSize.x, rawSize.y, rawSize.z);
       model.scale.setScalar(modelScale);
+      const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
       model.traverse((child) => {
         const mesh = child as Three.Mesh;
         if (!mesh.isMesh) return;
@@ -188,9 +197,16 @@ export default function HeroCanvas() {
         for (const material of materials) {
           const standard = material as Three.MeshStandardMaterial;
           if (standard.isMeshStandardMaterial) {
-            standard.roughness = 0.58;
-            standard.metalness = 0.04;
-            standard.envMapIntensity = 0.8;
+            standard.roughness = 0.62;
+            standard.metalness = 0.02;
+            standard.envMapIntensity = 0.55;
+            if (standard.map) {
+              standard.map.anisotropy = maxAnisotropy;
+              standard.map.minFilter = THREE.LinearMipmapLinearFilter;
+              standard.map.magFilter = THREE.LinearFilter;
+              standard.map.generateMipmaps = true;
+              standard.map.needsUpdate = true;
+            }
             standard.needsUpdate = true;
           }
         }
@@ -210,7 +226,7 @@ export default function HeroCanvas() {
       const colors = new Float32Array(sparkleCount * 3);
       const palette = [
         new THREE.Color(0xfff2dc),
-        new THREE.Color(0xffb320),
+        new THREE.Color(0x2fb765),
         new THREE.Color(0x2fb765),
         new THREE.Color(0xff5576),
       ];
@@ -259,7 +275,7 @@ export default function HeroCanvas() {
       let activePointerId: number | null = null;
 
       const frameInterval = isMobile ? 1000 / 30 : 0;
-      const maxPixelRatio = isMobile ? 1.25 : 1.5;
+      const maxPixelRatio = 2;
       const followYaw = 0.82;
       const followPitch = 0.2;
 
@@ -512,18 +528,18 @@ export default function HeroCanvas() {
         ref={canvasRef}
         className="h-full w-full opacity-0 transition-opacity duration-500"
         role="img"
-        aria-label="Interactive 3D digital shopping hub: a laptop storefront with a striped awning, shopping cart, bags, parcels and floating discount, cart and heart bubbles on a golden ring stage. The model follows your cursor or finger, and you can drag to spin it."
+        aria-label="Interactive 3D digital shopping hub: a laptop storefront with a striped awning, shopping cart, bags, parcels and floating discount, cart and heart bubbles on a bright green ring stage. The model follows your cursor or finger, and you can drag to spin it."
       />
       <div
         className="canvas-fallback absolute inset-0 flex items-center justify-center"
         aria-hidden="true"
       >
-        <div className="relative size-64 rounded-full border border-marigold/30">
+        <div className="relative size-64 rounded-full border border-forest-bright/30">
           <span className="absolute left-8 top-8 size-16 rounded-full bg-paper shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
           <span className="absolute right-8 top-8 size-16 rounded-full bg-leaf-bright shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
           <span className="absolute bottom-8 left-8 size-16 rounded-full bg-hibiscus shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
           <span className="absolute bottom-8 right-8 size-16 rounded-3xl bg-sky shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
-          <span className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rotate-12 rounded-[2rem] bg-marigold shadow-[0_18px_50px_rgba(255,179,32,0.45)]" />
+          <span className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rotate-12 rounded-[2rem] bg-forest shadow-[0_18px_50px_rgba(15,71,42,0.45)] ring-1 ring-forest-bright/30" />
         </div>
       </div>
     </div>

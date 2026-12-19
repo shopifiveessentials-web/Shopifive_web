@@ -43,9 +43,9 @@ export default function CopyLinkButton() {
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-paper/25 px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-marigold hover:text-marigold"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-paper/25 px-5 py-3 text-sm font-semibold text-paper transition-colors duration-200 hover:border-forest-bright hover:text-forest-bright"
       >
-        {status === "copied" ? <Check className="size-4 text-marigold" /> : <CopyIcon className="size-4" />}
+        {status === "copied" ? <Check className="size-4 text-forest-bright" /> : <CopyIcon className="size-4" />}
         {status === "copied" ? "Link copied" : "Copy this page link"}
       </button>
       <span className="min-h-5 text-xs text-paper/55" aria-live="polite">

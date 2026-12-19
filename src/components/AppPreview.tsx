@@ -48,17 +48,17 @@ export default function AppPreview() {
       {/* soft glow behind phone */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 size-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,179,32,0.26),rgba(255,85,118,0.1)_45%,transparent_70%)] sm:size-[440px]"
+        className="absolute left-1/2 top-1/2 size-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(15,71,42,0.9),rgba(255,85,118,0.08)_48%,transparent_72%)] sm:size-[440px]"
       />
 
       {/* floating chip */}
       <div className="float-slow absolute left-0 top-1 z-30 flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-soft px-3 py-2 text-paper shadow-[0_14px_30px_rgba(0,0,0,0.35)] sm:top-2 sm:gap-2.5 sm:px-4 sm:py-3">
-        <span className="grid size-7 place-items-center rounded-lg bg-marigold text-ink sm:size-8 sm:rounded-xl">
+        <span className="grid size-7 place-items-center rounded-lg bg-forest text-paper sm:size-8 sm:rounded-xl">
           <Shield className="size-4 sm:size-5" />
         </span>
         <span className="leading-tight">
-          <span className="block text-[0.72rem] font-bold sm:text-sm">One clear price</span>
-          <span className="block text-[0.62rem] text-paper/55 sm:text-xs">GST shown upfront</span>
+          <span className="block text-[0.72rem] font-bold sm:text-sm">Clear combo price</span>
+          <span className="block text-[0.62rem] text-paper/55 sm:text-xs">GST &amp; delivery upfront</span>
         </span>
       </div>
 
@@ -103,38 +103,38 @@ export default function AppPreview() {
               </div>
 
               {/* campaign card */}
-              <div className="relative mt-3 overflow-hidden rounded-[1.5rem] bg-marigold p-3.5 text-ink">
+              <div className="relative mt-3 overflow-hidden rounded-[1.5rem] bg-forest p-3.5 text-paper">
                 <div
                   aria-hidden="true"
-                  className="absolute -right-8 -top-10 size-32 rounded-full border-[18px] border-ink/10"
+                  className="absolute -right-8 -top-10 size-32 rounded-full border-[18px] border-paper/10"
                 />
-                <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[10px] font-bold text-marigold">
+                <span className="inline-flex items-center gap-1 rounded-full bg-ink px-2.5 py-1 text-[10px] font-bold text-forest-bright">
                   <Sparkle className="size-3" />
                   Launch drop
                 </span>
                 <p className="mt-2 font-display text-[1.45rem] font-extrabold leading-[0.95] tracking-[-0.04em]">
-                  Shopi5 combo
+                  ShopiFive combo
                 </p>
                 <div className="mt-2.5 flex items-center justify-between gap-2">
-                  <p className="whitespace-nowrap text-[10.5px] font-semibold leading-[1.35] text-ink/70">
+                  <p className="whitespace-nowrap text-[10.5px] font-semibold leading-[1.35] text-paper/75">
                     4 primary picks
                     <br />
                     + 1 bonus pick
                   </p>
                   <div className="flex -space-x-2">
-                    <span className="grid size-7 place-items-center rounded-full bg-paper text-[9px] font-bold text-ink ring-2 ring-marigold">
+                    <span className="grid size-7 place-items-center rounded-full bg-paper text-[9px] font-bold text-ink ring-2 ring-forest">
                       01
                     </span>
-                    <span className="grid size-7 place-items-center rounded-full bg-sky text-[9px] font-bold text-ink ring-2 ring-marigold">
+                    <span className="grid size-7 place-items-center rounded-full bg-sky text-[9px] font-bold text-ink ring-2 ring-forest">
                       02
                     </span>
-                    <span className="grid size-7 place-items-center rounded-full bg-hibiscus text-[9px] font-bold text-white ring-2 ring-marigold">
+                    <span className="grid size-7 place-items-center rounded-full bg-hibiscus text-[9px] font-bold text-white ring-2 ring-forest">
                       03
                     </span>
-                    <span className="grid size-7 place-items-center rounded-full bg-peacock text-[9px] font-bold text-ink ring-2 ring-marigold">
+                    <span className="grid size-7 place-items-center rounded-full bg-peacock text-[9px] font-bold text-ink ring-2 ring-forest">
                       04
                     </span>
-                    <span className="grid size-7 place-items-center rounded-full bg-ink text-marigold ring-2 ring-marigold">
+                    <span className="grid size-7 place-items-center rounded-full bg-ink text-forest-bright ring-2 ring-forest">
                       <Star className="size-3.5" />
                     </span>
                   </div>
@@ -149,7 +149,7 @@ export default function AppPreview() {
               </div>
 
               <div className="mt-2 flex items-center gap-3 rounded-[1.35rem] border border-ink/8 bg-white/70 p-2.5">
-                <div className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-marigold text-ink">
+                <div className="relative grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl bg-forest text-paper">
                   <span
                     aria-hidden="true"
                     className="absolute -right-4 -top-4 size-10 rounded-full border-[6px] border-ink/10"
@@ -171,7 +171,7 @@ export default function AppPreview() {
 
               {/* ticket wallet preview */}
               <div className="mt-auto flex items-center gap-3 rounded-[1.35rem] bg-ink p-3 text-paper">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-marigold">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-forest-bright">
                   <TicketIcon className="size-[18px]" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -221,8 +221,8 @@ export default function AppPreview() {
             Verified
           </span>
         </div>
-        <p className="mt-2.5 font-display text-[1.05rem] font-extrabold leading-none tracking-[-0.04em] sm:mt-3 sm:text-lg">
-          SHOPI5 · 00005
+        <p className="mt-2.5 whitespace-nowrap font-display text-[0.94rem] font-extrabold leading-none tracking-[-0.04em] sm:mt-3 sm:text-[1.06rem]">
+          SHOPIFIVE · 00005
         </p>
         <div className="mt-2.5 flex items-end justify-between gap-3 sm:mt-3">
           <div className="space-y-1 text-[9px] text-ink/55 sm:text-[10px]">

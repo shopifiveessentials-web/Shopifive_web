@@ -3,24 +3,29 @@ import { PlusIcon } from "./icons";
 
 const faqs = [
   {
-    question: "What exactly is Shopi5?",
+    question: "What exactly is ShopiFive?",
     answer:
-      "Shopi5 is a combo-commerce app. Each combo brings together four primary products and one bonus product at a single configured price, with applicable GST shown clearly and delivery to your doorstep.",
+      "ShopiFive is a combo-commerce app. Each combo brings together four primary products and one bonus product at a single configured combo price, with applicable GST and delivery charges shown separately before you pay, and doorstep delivery across India.",
   },
   {
     question: "When can I download the app?",
     answer:
-      "We are putting the finishing touches on Shopi5 for iOS and Android. The App Store and Google Play links will appear on this page as soon as the apps are live.",
+      "We are putting the finishing touches on ShopiFive for iOS and Android. The App Store and Google Play links will appear on this page as soon as the apps are live.",
   },
   {
     question: "How much will a combo cost?",
     answer:
-      "Combo prices vary by the products inside. The example bill above shows how pricing works: the combo price, applicable GST and delivery are always shown before you pay. Actual offers will be listed in the app.",
+      "Combo prices vary by the products inside. The combo price, applicable GST and delivery charges are always shown clearly before you pay. Delivery is not included in the combo price and is charged separately. Actual offers will be listed in the app.",
+  },
+  {
+    question: "Is delivery included in the combo price?",
+    answer:
+      "No. Delivery costs extra, and the exact delivery charge is shown separately before you pay, along with applicable GST. We plan to deliver across India through India Post and approved courier partners, with tracking updates from dispatch to your door.",
   },
   {
     question: "How do digital tickets work?",
     answer:
-      "After your payment is verified on our server, Shopi5 creates one unique digital ticket linked to your order. It includes a serial number, QR verification data and appears in your ticket wallet. The scratch animation is purely visual and never changes eligibility or ticket records.",
+      "After your payment is verified on our server, ShopiFive creates one unique digital ticket linked to your order. It includes a serial number, QR verification data and appears in your ticket wallet. The scratch animation is purely visual and never changes eligibility or ticket records.",
   },
   {
     question: "Can I win a prize?",
@@ -28,14 +33,14 @@ const faqs = [
       "Not right now. Random prize mechanics are switched off until the business model receives the appropriate legal approval. If campaigns launch later, their rules, dates and eligible tickets will be clearly published in the app.",
   },
   {
-    question: "Where will Shopi5 deliver?",
+    question: "Where will ShopiFive deliver?",
     answer:
       "We are building for doorstep delivery across India through India Post and approved courier partners, with tracking updates from dispatch to delivery.",
   },
   {
     question: "How will payments be handled?",
     answer:
-      "Shopi5 will use Razorpay for payments. Every payment is verified on the server before an order is confirmed or a ticket is generated, so a client-side success message alone never creates a ticket.",
+      "ShopiFive will use Razorpay for payments. Every payment is verified on the server before an order is confirmed or a ticket is generated, so a client-side success message alone never creates a ticket.",
   },
 ];
 
@@ -59,7 +64,7 @@ export default function FaqSection() {
           </h2>
           <p className="mt-3.5 max-w-[40ch] text-[0.95rem] leading-relaxed text-ink/68 sm:mt-6 sm:text-lg">
             Everything you might be wondering about the five, the tickets and what happens when
-            Shopi5 lands on your phone.
+            ShopiFive lands on your phone.
           </p>
 
           <div className="mt-9 hidden max-w-[330px] rotate-[-2deg] items-center gap-4 rounded-[1.6rem] border border-ink/10 bg-paper p-5 shadow-[0_18px_40px_rgba(11,11,12,0.1)] lg:flex">
@@ -77,7 +82,7 @@ export default function FaqSection() {
             {faqs.map((faq, index) => (
               <details
                 key={faq.question}
-                name="shopi5-faq"
+                name="shopifive-faq"
                 open={index === 0}
                 className="faq-item group border-b border-ink/10 last:border-b-0"
               >

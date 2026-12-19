@@ -15,8 +15,8 @@ export default function StoreBadges({ className = "" }: { className?: string }) 
           <span className="font-display text-[1.08rem] font-bold leading-none tracking-[-0.03em] text-paper sm:text-[1.2rem]">
             App Store
           </span>
-          <span className="mt-1 flex items-center gap-1.5 text-[0.68rem] font-semibold text-marigold sm:mt-1.5 sm:text-xs">
-            <span className="size-1.5 rounded-full bg-marigold" aria-hidden="true" />
+          <span className="mt-1 flex items-center gap-1.5 text-[0.68rem] font-semibold text-forest-bright sm:mt-1.5 sm:text-xs">
+            <span className="size-1.5 rounded-full bg-forest-bright" aria-hidden="true" />
             Link coming soon
           </span>
         </span>
@@ -31,8 +31,8 @@ export default function StoreBadges({ className = "" }: { className?: string }) 
           <span className="font-display text-[1.08rem] font-bold leading-none tracking-[-0.03em] text-paper sm:text-[1.2rem]">
             Google Play
           </span>
-          <span className="mt-1 flex items-center gap-1.5 text-[0.68rem] font-semibold text-marigold sm:mt-1.5 sm:text-xs">
-            <span className="size-1.5 rounded-full bg-marigold" aria-hidden="true" />
+          <span className="mt-1 flex items-center gap-1.5 text-[0.68rem] font-semibold text-forest-bright sm:mt-1.5 sm:text-xs">
+            <span className="size-1.5 rounded-full bg-forest-bright" aria-hidden="true" />
             Link coming soon
           </span>
         </span>

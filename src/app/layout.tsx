@@ -5,12 +5,12 @@ import "@fontsource-variable/instrument-sans/index.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shopi5 — Five picks. One brilliant price. Launching soon.",
+  title: "ShopiFive — Five picks. One brilliant combo price. Launching soon.",
   description:
-    "Shopi5 turns four must-have finds and one bonus surprise into one curated combo, with secure checkout, doorstep delivery across India and a digital ticket in your wallet. Coming soon to iOS and Android.",
-  applicationName: "Shopi5",
+    "ShopiFive turns four must-have finds and one bonus surprise into one curated combo — GST and delivery charges shown upfront, doorstep delivery across India and a digital ticket in your wallet. Coming soon to iOS and Android.",
+  applicationName: "ShopiFive",
   keywords: [
-    "Shopi5",
+    "ShopiFive",
     "combo commerce",
     "curated combos",
     "shopping app India",
@@ -18,16 +18,16 @@ export const metadata: Metadata = {
     "launching soon",
   ],
   openGraph: {
-    title: "Shopi5 — Five picks. One brilliant price.",
+    title: "ShopiFive — Five picks. One brilliant combo price.",
     description:
       "Four must-have finds plus one bonus surprise in every combo. A new way to shop is launching soon on iOS and Android.",
     type: "website",
     locale: "en_IN",
-    siteName: "Shopi5",
+    siteName: "ShopiFive",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shopi5 — Five picks. One brilliant price.",
+    title: "ShopiFive — Five picks. One brilliant combo price.",
     description:
       "Four must-have finds plus one bonus surprise in every combo. Launching soon on iOS and Android.",
   },

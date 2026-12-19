@@ -25,17 +25,17 @@ export default function HeroSection() {
         5
       </div>
       <div
-        className="pointer-events-none absolute right-[38%] top-24 hidden size-24 rounded-full border border-marigold/25 lg:block"
+        className="pointer-events-none absolute right-[38%] top-24 hidden size-24 rounded-full border border-forest-bright/25 lg:block"
         aria-hidden="true"
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 px-5 pb-10 pt-[92px] sm:px-6 sm:pb-16 sm:pt-[116px] lg:min-h-[100svh] lg:grid-cols-[1.04fr_0.96fr] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:px-8 lg:pb-16 lg:pt-[128px]">
         {/* Status, headline, intro */}
         <div className="relative z-10 lg:col-start-1 lg:row-start-1">
-          <span className="eyebrow hero-rise border border-marigold/30 bg-marigold/10 text-[0.72rem] text-marigold sm:text-[0.8rem]">
+          <span className="eyebrow hero-rise border border-forest-bright/30 bg-forest/45 text-[0.72rem] text-forest-bright sm:text-[0.8rem]">
             <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-marigold opacity-70 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-marigold" />
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-forest-bright opacity-70 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-forest-bright" />
             </span>
             Launching soon on iOS &amp; Android
           </span>
@@ -48,15 +48,16 @@ export default function HeroSection() {
             <br />
             One brilliant
             <br />
-            <span className="inline-flex items-end text-marigold">price.</span>
+            <span className="inline-flex items-end text-forest-bright">price.</span>
           </h1>
 
           <p
             className="hero-rise mt-3 max-w-[53ch] text-[0.95rem] leading-relaxed text-paper/72 sm:mt-6 sm:text-xl"
             style={{ "--d": "120ms" } as CSSProperties}
           >
-            Four must-have finds and one bonus surprise, boxed together at one clear price — with a
-            digital ticket in your wallet after every verified payment.
+            Four must-have finds and one bonus surprise, boxed together at one clear combo price —
+            GST and delivery charges shown upfront, with a digital ticket in your wallet after
+            every verified payment.
           </p>
         </div>
 
@@ -74,13 +75,13 @@ export default function HeroSection() {
           <HeroCanvas />
 
           <div className="pointer-events-none absolute right-0 top-0 z-20 flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-soft/95 px-2.5 py-1.5 text-paper shadow-[0_12px_26px_rgba(0,0,0,0.35)] sm:right-2 sm:top-4 sm:gap-2.5 sm:px-4 sm:py-3">
-            <span className="grid size-6 place-items-center rounded-lg bg-marigold text-ink sm:size-8 sm:rounded-xl">
+            <span className="grid size-6 place-items-center rounded-lg bg-forest text-paper sm:size-8 sm:rounded-xl">
               <Sparkle className="size-3.5 sm:size-4" />
             </span>
             <span className="leading-tight">
               <span className="block text-[0.7rem] font-bold sm:text-sm">4 picks + 1 bonus</span>
               <span className="block text-[0.6rem] text-paper/55 sm:text-xs">
-                in every Shopi5 combo
+                in every ShopiFive combo
               </span>
             </span>
           </div>
@@ -124,7 +125,7 @@ export default function HeroSection() {
           >
             <a
               href="#five"
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-marigold px-4 py-3 text-[0.9rem] font-bold text-ink shadow-[0_12px_26px_rgba(255,179,32,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffc247] min-[350px]:w-auto min-[350px]:flex-1 sm:min-h-[50px] sm:flex-none sm:px-6 sm:text-base"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest px-4 py-3 text-[0.9rem] font-bold text-paper shadow-[0_12px_26px_rgba(15,71,42,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#17633c] min-[350px]:w-auto min-[350px]:flex-1 sm:min-h-[50px] sm:flex-none sm:px-6 sm:text-base"
             >
               See what&apos;s inside
               <ArrowDown className="size-[1.05rem]" />
@@ -151,7 +152,7 @@ export default function HeroSection() {
               <GooglePlayLogo className="size-[12px] text-paper/70" />
               Google Play
             </span>
-            <span className="text-marigold/90">links coming soon</span>
+            <span className="text-forest-bright">links coming soon</span>
           </div>
 
           <ul
@@ -160,7 +161,7 @@ export default function HeroSection() {
           >
             {trustPoints.map((point) => (
               <li key={point} className="flex items-center gap-1.5 sm:gap-2">
-                <span className="grid size-[18px] place-items-center rounded-full bg-marigold/15 text-marigold sm:size-5">
+                <span className="grid size-[18px] place-items-center rounded-full bg-forest text-paper ring-1 ring-forest-bright/25 sm:size-5">
                   <Check className="size-3 sm:size-3.5" />
                 </span>
                 {point}

@@ -6,8 +6,9 @@
   --color-ink-line: #2c2c30;
   --color-paper: #fff7ea;
   --color-paper-deep: #f1e4ce;
-  --color-marigold: #ffb320;
-  --color-marigold-deep: #ec8f07;
+  --color-forest: #0f472a;
+  --color-forest-deep: #0a301c;
+  --color-forest-bright: #2fb765;
   --color-leaf: #0e7a34;
   --color-leaf-bright: #2fb765;
   --color-hibiscus: #ff5576;
@@ -57,8 +58,8 @@
   }
 
   ::selection {
-    background: var(--color-marigold);
-    color: var(--color-ink);
+    background: var(--color-forest);
+    color: var(--color-paper);
   }
 
   :focus-visible {
@@ -99,15 +100,15 @@
 /* ---------- Section helpers ---------- */
 
 .on-ink {
-  --focus-ring: var(--color-marigold);
+  --focus-ring: var(--color-forest-bright);
 }
 
 .on-paper {
   --focus-ring: var(--color-leaf);
 }
 
-.on-marigold {
-  --focus-ring: var(--color-ink);
+.on-forest {
+  --focus-ring: var(--color-paper);
 }
 
 .grain::after {
@@ -158,7 +159,7 @@
 .hero-bg {
   background:
     radial-gradient(ellipse 52% 62% at 82% 42%, rgba(28, 138, 72, 0.32), transparent 66%),
-    radial-gradient(ellipse 38% 42% at 96% 8%, rgba(255, 179, 32, 0.2), transparent 66%),
+    radial-gradient(ellipse 38% 42% at 96% 8%, rgba(15, 71, 42, 0.85), transparent 66%),
     radial-gradient(ellipse 46% 52% at 2% 98%, rgba(255, 85, 118, 0.12), transparent 66%),
     linear-gradient(180deg, #09090a 0%, #101012 56%, #09090a 100%);
 }
@@ -307,9 +308,66 @@
 
 .ticket-bg {
   background:
-    radial-gradient(ellipse 48% 55% at 82% 40%, rgba(255, 179, 32, 0.13), transparent 65%),
+    radial-gradient(ellipse 48% 55% at 82% 40%, rgba(15, 71, 42, 0.8), transparent 65%),
     radial-gradient(ellipse 46% 50% at 8% 18%, rgba(28, 138, 72, 0.24), transparent 65%),
     linear-gradient(180deg, #09090a 0%, #101012 100%);
+}
+
+.scratch-canvas.is-scratching {
+  cursor: grabbing;
+}
+
+.ticket-burst-dot {
+  opacity: 0;
+  animation: ticket-burst 0.85s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+  animation-delay: var(--delay, 0ms);
+  will-change: transform, opacity;
+}
+
+@keyframes ticket-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1)
+      rotate(var(--rot, 0deg));
+  }
+}
+
+.ticket-shine {
+  transform: translateX(-170%) skewX(-18deg);
+  animation: ticket-shine 1s cubic-bezier(0.25, 0.6, 0.3, 1) 60ms both;
+  will-change: transform;
+}
+
+@keyframes ticket-shine {
+  from {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(280%) skewX(-18deg);
+  }
+}
+
+.ticket-reveal-pop {
+  animation: ticket-reveal-pop 0.55s cubic-bezier(0.16, 0.84, 0.28, 1) both;
+}
+
+@keyframes ticket-reveal-pop {
+  0% {
+    transform: scale(0.985);
+  }
+  55% {
+    transform: scale(1.006);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* ---------- App preview ---------- */
@@ -398,7 +456,7 @@
       z-index: 60;
       display: block;
       height: 3px;
-      background: var(--color-marigold);
+      background: var(--color-forest-bright);
       transform-origin: 0 50%;
       animation: progress-grow linear both;
       animation-timeline: scroll(root);
@@ -427,6 +485,9 @@
   .float-slow,
   .float-slower,
   .stage-enter,
+  .ticket-burst-dot,
+  .ticket-shine,
+  .ticket-reveal-pop,
   .faq-item[open] .faq-answer,
   .scroll-progress {
     animation: none !important;
