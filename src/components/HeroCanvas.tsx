@@ -22,42 +22,41 @@ export default function HeroCanvas() {
 
     let disposed = false;
     let cleanup: (() => void) | undefined;
-    let idleId: number | undefined;
-    let bootTimer: ReturnType<typeof setTimeout> | undefined;
 
     const boot = async () => {
-      // Load three.js, the GLTF loader and the compressed brand model only on the client.
-      let modules: [
-        typeof import("three"),
-        typeof import("three/examples/jsm/environments/RoomEnvironment.js"),
-        typeof import("three/examples/jsm/loaders/GLTFLoader.js"),
-        typeof import("three/examples/jsm/libs/meshopt_decoder.module.js"),
-      ];
-      try {
-        modules = await Promise.all([
-          import("three"),
-          import("three/examples/jsm/environments/RoomEnvironment.js"),
-          import("three/examples/jsm/loaders/GLTFLoader.js"),
-          import("three/examples/jsm/libs/meshopt_decoder.module.js"),
-        ]);
-      } catch {
-        if (!disposed) wrap.dataset.failed = "true";
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const modelUrl = isMobile
+        ? "/models/shopi5-shopping-hub-mobile.glb"
+        : "/models/shopi5-shopping-hub.glb";
+
+      // Fetch the compact model while three.js and its loaders are loading.
+      const modulesPromise = Promise.all([
+        import("three"),
+        import("three/examples/jsm/loaders/GLTFLoader.js"),
+        import("three/examples/jsm/libs/meshopt_decoder.module.js"),
+      ]);
+      const modelPromise = fetch(modelUrl).then((response) => {
+        if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
+        return response.arrayBuffer();
+      });
+
+      const [modulesResult, modelResult] = await Promise.allSettled([
+        modulesPromise,
+        modelPromise,
+      ]);
+      if (disposed) return;
+      if (modulesResult.status === "rejected" || modelResult.status === "rejected") {
+        wrap.dataset.failed = "true";
         return;
       }
-      if (disposed) return;
 
-      const [THREE, { RoomEnvironment }, { GLTFLoader }, { MeshoptDecoder }] = modules;
-      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const [THREE, { GLTFLoader }, { MeshoptDecoder }] = modulesResult.value;
 
-      let gltf: Awaited<ReturnType<InstanceType<typeof GLTFLoader>["loadAsync"]>>;
+      let gltf: Awaited<ReturnType<InstanceType<typeof GLTFLoader>["parseAsync"]>>;
       try {
         const loader = new GLTFLoader();
         loader.setMeshoptDecoder(MeshoptDecoder);
-        // Phones get a lighter 2K build; larger screens stream the full 4K texture + full mesh.
-        const modelUrl = isMobile
-          ? "/models/shopi5-shopping-hub-mobile.glb"
-          : "/models/shopi5-shopping-hub.glb";
-        gltf = await loader.loadAsync(modelUrl);
+        gltf = await loader.parseAsync(modelResult.value, "");
       } catch {
         if (!disposed) wrap.dataset.failed = "true";
         return;
@@ -69,7 +68,7 @@ export default function HeroCanvas() {
         renderer = new THREE.WebGLRenderer({
           canvas,
           alpha: true,
-          antialias: true,
+          antialias: !isMobile,
           powerPreference: "high-performance",
         });
       } catch {
@@ -87,45 +86,20 @@ export default function HeroCanvas() {
       camera.position.set(0, 0.42, 9.4);
       camera.lookAt(0, -0.29, 0);
 
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const room = new RoomEnvironment();
-      const envTarget = pmrem.fromScene(room, 0.04);
-      scene.environment = envTarget.texture;
-      scene.environmentIntensity = 0.58;
-      pmrem.dispose();
-      room.traverse((child) => {
-        const mesh = child as Three.Mesh;
-        if (mesh.isMesh) {
-          mesh.geometry?.dispose();
-          const material = mesh.material;
-          if (Array.isArray(material)) material.forEach((item) => item.dispose());
-          else material?.dispose();
-        }
-      });
+      // Direct lights keep startup fast and avoid generating an environment map.
+      scene.add(new THREE.HemisphereLight(0xfff6e8, 0x3b3d44, 1.55));
 
-      scene.add(new THREE.HemisphereLight(0xfff6e8, 0x2a2c33, 0.85));
-
-      const keyLight = new THREE.DirectionalLight(0xfff4e2, 1.9);
+      const keyLight = new THREE.DirectionalLight(0xfff4e2, 2);
       keyLight.position.set(4.5, 6, 6.5);
       scene.add(keyLight);
 
-      const fillLight = new THREE.DirectionalLight(0xfff7ec, 0.7);
+      const fillLight = new THREE.DirectionalLight(0xfff7ec, 0.85);
       fillLight.position.set(-5, 1.5, 5);
       scene.add(fillLight);
 
-      const forestLight = new THREE.PointLight(0x2fb765, 9, 16, 2);
+      const forestLight = new THREE.PointLight(0x2fb765, 10, 16, 2);
       forestLight.position.set(-4, 2.4, 3.6);
       scene.add(forestLight);
-
-      if (!isMobile) {
-        const roseLight = new THREE.PointLight(0xff5576, 7, 14, 2);
-        roseLight.position.set(4.4, -2.2, 2.6);
-        scene.add(roseLight);
-
-        const leafLight = new THREE.PointLight(0x2fb765, 7, 16, 2);
-        leafLight.position.set(0.5, 4.5, -3.5);
-        scene.add(leafLight);
-      }
 
       const root = new THREE.Group();
       root.position.y = 0.8;
@@ -143,16 +117,13 @@ export default function HeroCanvas() {
 
       // Stage
       const stageGeo = track(
-        new THREE.CylinderGeometry(1.95, 2.12, 0.14, isMobile ? 40 : 72),
+        new THREE.CylinderGeometry(1.95, 2.12, 0.14, isMobile ? 32 : 56),
       );
       const stageMat = track(
-        new THREE.MeshPhysicalMaterial({
+        new THREE.MeshStandardMaterial({
           color: 0x17171a,
-          roughness: 0.62,
-          metalness: 0.06,
-          clearcoat: 0.2,
-          clearcoatRoughness: 0.55,
-          envMapIntensity: 0.22,
+          roughness: 0.58,
+          metalness: 0.08,
         }),
       );
       const stage = new THREE.Mesh(stageGeo, stageMat);
@@ -163,7 +134,7 @@ export default function HeroCanvas() {
         new THREE.MeshBasicMaterial({ color: 0x0f472a, transparent: true, opacity: 1 }),
       );
       const stageRing = new THREE.Mesh(
-        track(new THREE.TorusGeometry(2.12, 0.024, 8, isMobile ? 72 : 140)),
+        track(new THREE.TorusGeometry(2.12, 0.024, 6, isMobile ? 56 : 112)),
         ringMat,
       );
       stageRing.rotation.x = Math.PI / 2;
@@ -174,14 +145,14 @@ export default function HeroCanvas() {
         new THREE.MeshBasicMaterial({ color: 0xfff2dc, transparent: true, opacity: 0.18 }),
       );
       const outerRing = new THREE.Mesh(
-        track(new THREE.TorusGeometry(2.48, 0.016, 8, isMobile ? 72 : 140)),
+        track(new THREE.TorusGeometry(2.48, 0.016, 6, isMobile ? 56 : 112)),
         outerRingMat,
       );
       outerRing.rotation.x = Math.PI / 2;
       outerRing.position.y = -2.02;
       stageGroup.add(outerRing);
 
-      // Meshy "Digital Shopping Hub" model, enhanced to 4K texture + full mesh (2K on phones).
+      // Meshy "Digital Shopping Hub" model, optimized for quick web delivery.
       const model = gltf.scene;
       const rawBox = new THREE.Box3().setFromObject(model);
       const rawCenter = rawBox.getCenter(new THREE.Vector3());
@@ -189,7 +160,7 @@ export default function HeroCanvas() {
       model.position.sub(rawCenter);
       const modelScale = 4.65 / Math.max(rawSize.x, rawSize.y, rawSize.z);
       model.scale.setScalar(modelScale);
-      const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
+      const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
       model.traverse((child) => {
         const mesh = child as Three.Mesh;
         if (!mesh.isMesh) return;
@@ -199,15 +170,11 @@ export default function HeroCanvas() {
           if (standard.isMeshStandardMaterial) {
             standard.roughness = 0.62;
             standard.metalness = 0.02;
-            standard.envMapIntensity = 0.55;
             if (standard.map) {
               standard.map.anisotropy = maxAnisotropy;
               standard.map.minFilter = THREE.LinearMipmapLinearFilter;
               standard.map.magFilter = THREE.LinearFilter;
-              standard.map.generateMipmaps = true;
-              standard.map.needsUpdate = true;
             }
-            standard.needsUpdate = true;
           }
         }
       });
@@ -275,7 +242,7 @@ export default function HeroCanvas() {
       let activePointerId: number | null = null;
 
       const frameInterval = isMobile ? 1000 / 30 : 0;
-      const maxPixelRatio = 2;
+      const maxPixelRatio = 1.5;
       const followYaw = 0.82;
       const followPitch = 0.2;
 
@@ -500,24 +467,16 @@ export default function HeroCanvas() {
             material?.dispose();
           }
         });
-        envTarget.dispose();
         renderer.dispose();
       };
     };
 
-    // Defer the heavy 3D bundle until the browser has painted the page shell.
-    if (typeof window.requestIdleCallback === "function") {
-      idleId = window.requestIdleCallback(() => void boot(), { timeout: 500 });
-    } else {
-      bootTimer = setTimeout(() => void boot(), 40);
-    }
+    // Start as soon as the component mounts; the async boot yields while loading.
+    const bootTimer = setTimeout(() => void boot(), 0);
 
     return () => {
       disposed = true;
-      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
-      if (bootTimer !== undefined) clearTimeout(bootTimer);
+      clearTimeout(bootTimer);
       cleanup?.();
     };
   }, []);
@@ -534,13 +493,21 @@ export default function HeroCanvas() {
         className="canvas-fallback absolute inset-0 flex items-center justify-center"
         aria-hidden="true"
       >
-        <div className="relative size-64 rounded-full border border-forest-bright/30">
-          <span className="absolute left-8 top-8 size-16 rounded-full bg-paper shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
-          <span className="absolute right-8 top-8 size-16 rounded-full bg-leaf-bright shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
-          <span className="absolute bottom-8 left-8 size-16 rounded-full bg-hibiscus shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
-          <span className="absolute bottom-8 right-8 size-16 rounded-3xl bg-sky shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />
-          <span className="absolute left-1/2 top-1/2 size-24 -translate-x-1/2 -translate-y-1/2 rotate-12 rounded-[2rem] bg-forest shadow-[0_18px_50px_rgba(15,71,42,0.45)] ring-1 ring-forest-bright/30" />
-        </div>
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet="/images/hero-model-poster-mobile.webp"
+            type="image/webp"
+          />
+          <img
+            src="/images/hero-model-poster.webp"
+            alt=""
+            width={1024}
+            height={1074}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
     </div>
   );

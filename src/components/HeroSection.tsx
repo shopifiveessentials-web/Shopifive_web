@@ -97,7 +97,7 @@ export default function HeroSection() {
             </span>
           </div>
 
-          <span className="pointer-events-none absolute bottom-1 right-0 z-20 hidden items-center gap-2 rounded-full border border-white/10 bg-ink/70 px-3.5 py-2 text-xs font-medium text-paper/60 sm:inline-flex lg:bottom-6 lg:right-3">
+          <span className="hero-spin-hint pointer-events-none absolute bottom-1 right-0 z-20 hidden items-center gap-2 rounded-full border border-white/10 bg-ink/70 px-3.5 py-2 text-xs font-medium text-paper/60 sm:inline-flex lg:bottom-6 lg:right-3">
             <svg
               viewBox="0 0 24 24"
               className="size-4"
