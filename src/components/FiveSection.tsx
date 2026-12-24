@@ -1,10 +1,9 @@
 import ComboShowcase from "./ComboShowcase";
-import { Check, Sparkle, Star } from "./icons";
+import { Sparkle, Star } from "./icons";
 
 const notes = [
   { icon: <Sparkle className="size-3.5" />, label: "Curated around a theme" },
   { icon: <Star className="size-3.5" />, label: "Four picks + one bonus" },
-  { icon: <Check className="size-3.5" />, label: "GST & delivery shown upfront" },
 ];
 
 export default function FiveSection() {
@@ -36,7 +35,7 @@ export default function FiveSection() {
             <p className="max-w-[47ch] text-[0.95rem] leading-relaxed text-ink/70 sm:text-lg">
               Every ShopiFive combo is curated around a moment in your day. You get four genuinely
               useful picks plus a bonus fifth, bundled at one clear combo price and delivered
-              together. GST and delivery charges are shown separately before you pay.
+              together.
             </p>
             <ul className="mt-3.5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2.5">
               {notes.map((note) => (

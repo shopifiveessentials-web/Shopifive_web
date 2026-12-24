@@ -58,9 +58,8 @@ export default function SiteFooter() {
           <p className="shrink-0">© 2026 ShopiFive. All rights reserved.</p>
           <p className="max-w-[76ch] lg:text-right">
             ShopiFive is preparing for launch. Combo contents, prices, tickets and app screens shown
-            on this page are illustrative until the app goes live. GST and delivery charges are
-            shown separately before payment. Random prize mechanics are disabled pending legal
-            approval.
+            on this page are illustrative until the app goes live. Random prize mechanics are
+            disabled pending legal approval.
           </p>
         </div>
       </div>

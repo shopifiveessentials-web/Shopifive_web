@@ -5,7 +5,7 @@ const faqs = [
   {
     question: "What exactly is ShopiFive?",
     answer:
-      "ShopiFive is a combo-commerce app. Each combo brings together four primary products and one bonus product at a single configured combo price, with applicable GST and delivery charges shown separately before you pay, and doorstep delivery across India.",
+      "ShopiFive is a combo-commerce app. Each combo brings together four primary products and one bonus product at a single configured combo price, with doorstep delivery across India.",
   },
   {
     question: "When can I download the app?",
@@ -15,12 +15,7 @@ const faqs = [
   {
     question: "How much will a combo cost?",
     answer:
-      "Combo prices vary by the products inside. The combo price, applicable GST and delivery charges are always shown clearly before you pay. Delivery is not included in the combo price and is charged separately. Actual offers will be listed in the app.",
-  },
-  {
-    question: "Is delivery included in the combo price?",
-    answer:
-      "No. Delivery costs extra, and the exact delivery charge is shown separately before you pay, along with applicable GST. We plan to deliver across India through India Post and approved courier partners, with tracking updates from dispatch to your door.",
+      "Combo prices vary by the products inside. The combo price is always shown clearly before you pay. Actual offers will be listed in the app.",
   },
   {
     question: "How do digital tickets work?",

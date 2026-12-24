@@ -7,7 +7,7 @@ const primarySlots = [
   { number: "04", tile: "bg-peacock text-ink" },
 ];
 
-const points = ["4 primary picks", "1 bonus pick", "GST & delivery shown upfront"];
+const points = ["4 primary picks", "1 bonus pick"];
 
 export default function ComboShowcase() {
   return (
@@ -76,8 +76,7 @@ export default function ComboShowcase() {
         </h3>
         <p className="mt-2.5 max-w-[44ch] text-[0.9rem] leading-relaxed text-ink/70 sm:mt-4 sm:text-[1.02rem]">
           Four primary picks and one bonus pick, curated around a theme and bundled at a single
-          clear combo price. Applicable GST and delivery charges are shown separately before you
-          pay. The actual products in each drop stay under wraps until launch.
+          clear combo price. The actual products in each drop stay under wraps until launch.
         </p>
 
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.82rem] font-semibold text-ink/80 sm:mt-6 sm:gap-x-5 sm:text-[0.95rem]">

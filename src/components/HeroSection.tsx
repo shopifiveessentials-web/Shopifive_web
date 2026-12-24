@@ -11,7 +11,7 @@ import {
   TicketIcon,
 } from "./icons";
 
-const trustPoints = ["4 picks + 1 bonus", "GST shown upfront", "Delivery across India"];
+const trustPoints = ["4 picks + 1 bonus", "Delivery across India"];
 
 export default function HeroSection() {
   return (
@@ -56,8 +56,7 @@ export default function HeroSection() {
             style={{ "--d": "120ms" } as CSSProperties}
           >
             Four must-have finds and one bonus surprise, boxed together at one clear combo price —
-            GST and delivery charges shown upfront, with a digital ticket in your wallet after
-            every verified payment.
+            with a digital ticket in your wallet after every verified payment.
           </p>
         </div>
 

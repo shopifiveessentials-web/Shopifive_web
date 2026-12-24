@@ -58,7 +58,7 @@ export default function AppPreview() {
         </span>
         <span className="leading-tight">
           <span className="block text-[0.72rem] font-bold sm:text-sm">Clear combo price</span>
-          <span className="block text-[0.62rem] text-paper/55 sm:text-xs">GST &amp; delivery upfront</span>
+          <span className="block text-[0.62rem] text-paper/55 sm:text-xs">Five picks, one price</span>
         </span>
       </div>
 

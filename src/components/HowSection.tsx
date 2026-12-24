@@ -13,7 +13,7 @@ const steps = [
   {
     number: "02",
     title: "Pay securely",
-    copy: "Check out with Razorpay. Combo price, applicable GST and delivery charges are shown separately in rupees before you pay.",
+    copy: "Check out with Razorpay. Your combo price is shown clearly in rupees before you pay.",
     footnote: "Razorpay-secured checkout",
     icon: <LockIcon className="size-5 sm:size-6" />,
     tile: "bg-sky text-ink",
@@ -67,7 +67,7 @@ export default function HowSection() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-[0.95rem] leading-relaxed text-paper/65 sm:text-lg lg:pb-1">
-            No confusing bundles or hidden charges. One thoughtful flow takes you
+            No confusing bundles or cluttered checkout. One thoughtful flow takes you
             from &ldquo;that looks good&rdquo; to a box of five at your door.
           </p>
         </div>

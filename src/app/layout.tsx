@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ShopiFive — Five picks. One brilliant combo price. Launching soon.",
   description:
-    "ShopiFive turns four must-have finds and one bonus surprise into one curated combo — GST and delivery charges shown upfront, doorstep delivery across India and a digital ticket in your wallet. Coming soon to iOS and Android.",
+    "ShopiFive turns four must-have finds and one bonus surprise into one curated combo — doorstep delivery across India and a digital ticket in your wallet. Coming soon to iOS and Android.",
   applicationName: "ShopiFive",
   keywords: [
     "ShopiFive",
